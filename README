@@ -36,23 +36,32 @@ A robust full-stack domain scanning application built with FastAPI (Python) and 
 1. **Clone the repository:**
 
    ```bash
-   git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
-   cd your-repo-name
+   git clone https://github.com/TaliaIlan/Scanning-App.git
+   cd Scanning-App
+
+   ```
 
 2. **Backend Setup (Python)**
    cd server
 
    # Create and activate virtual environment
+
    python -m venv venv
+
    # Linux/macOS:
+
    source venv/bin/activate
+
    # Windows:
+
    venv\Scripts\activate
 
    # Install dependencies
+
    pip install -r requirements.txt
 
    # Run the server (downloads HTTPX automatically if missing)
+
    python deploy.py
 
    -- The server will run at: http://127.0.0.1:5000
@@ -63,26 +72,30 @@ A robust full-stack domain scanning application built with FastAPI (Python) and 
    cd client
 
    # Install packages
+
    npm install
 
    # Start development server
+
    npm run dev
 
    -- Frontend runs at: http://localhost:5173
 
    -- Enter a domain and click Search to view results.
+
 ---
 
 ## Environment Variables
 
 # Frontend .env
+
 VITE_API_URL=http://localhost:5000
 
 # Backend .env
+
 VITE_FRONTEND_URL=http://localhost:5173
 APP_HOST=127.0.0.1
 APP_PORT=5000
-
 
 # Error Handling
 
@@ -90,8 +103,7 @@ Invalid domain → Returns HTTP 400 with error message
 
 Scanning tool errors → Returns HTTP 500 with details
 
-Timeouts → Displayed gracefully in the frontend
----
+## Timeouts → Displayed gracefully in the frontend
 
 API Documentation
 Once the backend is running, you can explore the API interactively:
@@ -102,45 +114,46 @@ Primary Endpoint
 GET /api/scan?domain=example.com
 
 Response Schema:
-| Field          | Type    | Description                               |
+| Field | Type | Description |
 |----------------|---------|-------------------------------------------|
-| domain         | string  | The requested domain name                 |
-| related_ips    | array   | Combined A and AAAA records               |
-| webpage_title  | string  | The <title> tag of the site               |
-| status_code    | int     | HTTP response code                        |
-| webserver      | string  | Type of web server (e.g., Nginx, Apache) |
-| technologies   | array   | Detected tech stack (e.g., React, Cloudflare) |
-| cnames         | array   | Associated CNAME records                  |
+| domain | string | The requested domain name |
+| related_ips | array | Combined A and AAAA records |
+| webpage_title | string | The <title> tag of the site |
+| status_code | int | HTTP response code |
+| webserver | string | Type of web server (e.g., Nginx, Apache) |
+| technologies | array | Detected tech stack (e.g., React, Cloudflare) |
+| cnames | array | Associated CNAME records |
 
 Example Response:
 {
-  "domain": "example.com",
-  "related_ips": ["93.184.216.34"],
-  "webpage_title": "Example Domain",
-  "status_code": 200,
-  "webserver": "ECS",
-  "technologies": ["HTML", "CSS", "JavaScript"],
-  "cnames": []
+"domain": "example.com",
+"related_ips": ["93.184.216.34"],
+"webpage_title": "Example Domain",
+"status_code": 200,
+"webserver": "ECS",
+"technologies": ["HTML", "CSS", "JavaScript"],
+"cnames": []
 }
 
 ---
+
 ## UI Preview
 
 Below is a preview of the Domain Explorer dashboard:
 
 ![Domain Explorer Dashboard](assets/dashboard.png)
 
-## Project Structure 
+## Project Structure
 
 WEBSITE-SCANNER-APP/
-├── client/              # React + TypeScript (Vite)
-│   ├── src/             # Frontend source code
-│   └── .env             # Frontend environment variables
-├── server/              # FastAPI (Python)
-│   ├── app/             # Application logic and routes
-│   ├── bin/             # Auto-managed HTTPX binaries
-│   ├── venv/            # Python virtual environment
-│   └── .env             # Backend environment variables
+├── client/ # React + TypeScript (Vite)
+│ ├── src/ # Frontend source code
+│ └── .env # Frontend environment variables
+├── server/ # FastAPI (Python)
+│ ├── app/ # Application logic and routes
+│ ├── bin/ # Auto-managed HTTPX binaries
+│ ├── venv/ # Python virtual environment
+│ └── .env # Backend environment variables
 
 ## License
 
